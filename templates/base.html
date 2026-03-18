@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}EcomVerse{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','sans-serif'], display: ['Syne','sans-serif'] },
+          keyframes: {
+            fadeUp:     { '0%': {opacity:'0',transform:'translateY(20px)'}, '100%': {opacity:'1',transform:'translateY(0)'} },
+            fadeIn:     { '0%': {opacity:'0'}, '100%': {opacity:'1'} },
+            scaleIn:    { '0%': {opacity:'0',transform:'scale(0.9)'}, '100%': {opacity:'1',transform:'scale(1)'} },
+            shimmer:    { '0%': {backgroundPosition:'200% 0'}, '100%': {backgroundPosition:'-200% 0'} },
+            float:      { '0%,100%': {transform:'translateY(0)'}, '50%': {transform:'translateY(-5px)'} },
+            popIn:      { '0%': {transform:'scale(0)'}, '70%': {transform:'scale(1.2)'}, '100%': {transform:'scale(1)'} },
+            slideDown:  { '0%': {opacity:'0',transform:'translateY(-10px)'}, '100%': {opacity:'1',transform:'translateY(0)'} },
+          },
+          animation: {
+            fadeUp:    'fadeUp 0.5s ease both',
+            fadeIn:    'fadeIn 0.4s ease both',
+            scaleIn:   'scaleIn 0.3s ease both',
+            shimmer:   'shimmer 2.5s linear infinite',
+            float:     'float 3s ease-in-out infinite',
+            popIn:     'popIn 0.4s cubic-bezier(.34,1.56,.64,1) both',
+            slideDown: 'slideDown 0.3s ease both',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family:'Inter',sans-serif; animation: fadeIn 0.3s ease; }
+    .font-display { font-family:'Syne',sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg,#4f46e5,#7c3aed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .navbar-glass { background:rgba(255,255,255,.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    .card-lift { transition: transform .28s cubic-bezier(.34,1.4,.64,1), box-shadow .28s ease; }
+    .card-lift:hover { transform:translateY(-7px) scale(1.015); box-shadow:0 24px 48px -10px rgba(79,70,229,.2); }
+    .card-lift:hover .img-zoom { transform:scale(1.08); }
+    .img-zoom { transition:transform .45s ease; }
+    .btn-primary {
+      background: linear-gradient(135deg,#4f46e5,#7c3aed);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 24px -4px rgba(79,70,229,.45); filter:brightness(1.05); }
+    .btn-primary:active { transform:translateY(0); box-shadow:none; }
+    .input-ev:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.15); }
+    .pill-active { box-shadow:0 4px 14px rgba(79,70,229,.35); }
+    .stagger>*:nth-child(1){animation-delay:.04s}
+    .stagger>*:nth-child(2){animation-delay:.09s}
+    .stagger>*:nth-child(3){animation-delay:.14s}
+    .stagger>*:nth-child(4){animation-delay:.19s}
+    .stagger>*:nth-child(5){animation-delay:.24s}
+    .stagger>*:nth-child(6){animation-delay:.29s}
+    .stagger>*:nth-child(7){animation-delay:.34s}
+    .stagger>*:nth-child(8){animation-delay:.39s}
+    .badge-pulse { animation: popIn .4s cubic-bezier(.34,1.56,.64,1) both; }
+    ::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:#f8fafc}
+    ::-webkit-scrollbar-thumb{background:#c7d7fe;border-radius:99px}
+    ::-webkit-scrollbar-thumb:hover{background:#818cf8}
+  </style>
+</head>
+<body class="bg-slate-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- NAV -->
+  <nav class="navbar-glass sticky top-0 z-50 border-b border-indigo-50/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5 flex-shrink-0 group">
+        <div class="w-8 h-8 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-indigo-300/60 transition-shadow duration-300">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-xl text-gray-900">Ecom<span class="gradient-text">Verse</span></span>
+      </a>
+
+      <form method="GET" action="{% url 'home' %}" class="hidden md:flex flex-1 max-w-md">
+        <div class="relative w-full">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input name="q" value="{{ search_query|default:'' }}" type="text" placeholder="Search EcomVerse…"
+            class="input-ev w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm transition-all duration-200 placeholder-gray-400" />
+        </div>
+      </form>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        {% if user.is_authenticated %}
+          <a href="{% url 'order_history' %}" class="hidden sm:flex items-center gap-1.5 text-sm text-gray-500 hover:text-indigo-600 px-3 py-2 rounded-xl hover:bg-indigo-50 transition-all duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="font-medium">Orders</span>
+          </a>
+
+          <a href="{% url 'cart' %}" class="relative p-2.5 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all duration-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            {% if cart_count > 0 %}
+              <span class="badge-pulse absolute -top-0.5 -right-0.5 bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shadow">{{ cart_count }}</span>
+            {% endif %}
+          </a>
+
+          <div class="hidden sm:flex items-center gap-2 bg-indigo-50 px-3 py-1.5 rounded-xl">
+            <div class="w-6 h-6 bg-gradient-to-br from-indigo-400 to-violet-500 rounded-full flex items-center justify-center text-white text-xs font-bold">{{ user.username|first|upper }}</div>
+            <span class="text-sm text-gray-700 font-medium">{{ user.username }}</span>
+          </div>
+
+          <a href="{% url 'logout' %}" title="Logout" class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+          </a>
+        {% else %}
+          <a href="{% url 'login' %}" class="text-sm font-medium text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-xl hover:bg-indigo-50 transition-all duration-200">Login</a>
+          <a href="{% url 'register' %}" class="btn-primary text-sm font-semibold text-white px-4 py-2 rounded-xl shadow-sm">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% if messages %}
+    <div class="max-w-7xl mx-auto w-full px-4 mt-4 space-y-2">
+      {% for message in messages %}
+        <div class="animate-slideDown flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium border
+          {% if message.tags == 'success' %}bg-emerald-50 text-emerald-800 border-emerald-200
+          {% elif message.tags == 'error' %}bg-red-50 text-red-800 border-red-200
+          {% elif message.tags == 'warning' %}bg-amber-50 text-amber-800 border-amber-200
+          {% else %}bg-blue-50 text-blue-800 border-blue-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t border-gray-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-lg flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-gray-800">Ecom<span class="gradient-text">Verse</span></span>
+      </div>
+      <p class="text-sm text-gray-400">&copy; 2024 EcomVerse. Built with Django &amp; Tailwind CSS.</p>
+      <div class="flex gap-5 text-sm text-gray-400">
+        <a href="{% url 'home' %}" class="hover:text-indigo-600 transition-colors">Shop</a>
+        <a href="{% url 'cart' %}" class="hover:text-indigo-600 transition-colors">Cart</a>
+        {% if user.is_authenticated %}<a href="{% url 'order_history' %}" class="hover:text-indigo-600 transition-colors">Orders</a>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Books",
+      "slug": "books"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Wireless Headphones",
+      "description": "Premium noise-cancelling wireless headphones with 30-hour battery life.",
+      "price": "2999.00",
+      "image": "products/Electronics Wireless Headphones.png",
+      "stock": 15,
+      "available": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Mechanical Keyboard",
+      "description": "Compact TKL mechanical keyboard with RGB backlighting and blue switches.",
+      "price": "4500.00",
+      "image": "products/Electronics Mechanical Keyboard.png",
+      "stock": 8,
+      "available": true,
+      "created_at": "2024-01-02T00:00:00Z",
+      "updated_at": "2024-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "name": "USB-C Hub 7-in-1",
+      "description": "7-port USB-C hub with HDMI, SD card reader, and 100W PD charging.",
+      "price": "1799.00",
+      "image": "products/Electronics USB-C Hub 7-in-1.png",
+      "stock": 20,
+      "available": true,
+      "created_at": "2024-01-03T00:00:00Z",
+      "updated_at": "2024-01-03T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Classic White Tee",
+      "description": "100% organic cotton crew-neck t-shirt. Breathable and comfortable for all-day wear.",
+      "price": "599.00",
+      "image": "products/Clothing Classic White Tee.png",
+      "stock": 50,
+      "available": true,
+      "created_at": "2024-01-04T00:00:00Z",
+      "updated_at": "2024-01-04T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "name": "Slim Fit Chinos",
+      "description": "Stretch slim-fit chinos available in multiple colours. Perfect for casual and office wear.",
+      "price": "1299.00",
+      "image": "products/Slim Fit Chinos.png",
+      "stock": 30,
+      "available": true,
+      "created_at": "2024-01-05T00:00:00Z",
+      "updated_at": "2024-01-05T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "Clean Code",
+      "description": "A handbook of agile software craftsmanship by Robert C. Martin. Essential reading for every developer who wants to write clean, maintainable code.",
+      "price": "699.00",
+      "image": "products/Clean Code.png",
+      "stock": 12,
+      "available": true,
+      "created_at": "2024-01-06T00:00:00Z",
+      "updated_at": "2024-01-06T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "category": 3,
+      "name": "The Pragmatic Programmer",
+      "description": "Your journey to mastery \u2014 20th anniversary edition by Andrew Hunt & David Thomas.",
+      "price": "849.00",
+      "image": "",
+      "stock": 0,
+      "available": false,
+      "created_at": "2024-01-07T00:00:00Z",
+      "updated_at": "2024-01-07T00:00:00Z"
+    }
+  }
+]
